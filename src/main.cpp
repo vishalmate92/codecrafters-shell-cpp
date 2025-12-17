@@ -6,6 +6,7 @@
 #include <unistd.h>
 #include <sys/stat.h>
 #include <sys/wait.h>
+#include <limits.h>
 
 #ifdef _WIN32
 constexpr char PATH_SEPARATOR = ';';
@@ -70,12 +71,21 @@ int main() {
             continue;
         }
 
+        /* ---------- pwd ---------- */
+        if (tokens[0] == "pwd") {
+            char cwd[PATH_MAX];
+            if (getcwd(cwd, sizeof(cwd)) != nullptr) {
+                std::cout << cwd << "\n";
+            }
+            continue;
+        }
+
         /* ---------- type ---------- */
         if (tokens[0] == "type") {
             if (tokens.size() > 1) {
                 std::string cmd = tokens[1];
 
-                if (cmd == "exit" || cmd == "echo" || cmd == "type") {
+                if (cmd == "exit" || cmd == "echo" || cmd == "type" || cmd == "pwd") {
                     std::cout << cmd << " is a shell builtin\n";
                 } else {
                     std::string path = find_executable(cmd);
@@ -98,8 +108,6 @@ int main() {
 
         pid_t pid = fork();
         if (pid == 0) {
-            // Child process
-
             std::vector<char *> argv;
             for (auto &arg : tokens) {
                 argv.push_back(const_cast<char *>(arg.c_str()));
@@ -107,9 +115,8 @@ int main() {
             argv.push_back(nullptr);
 
             execv(exe_path.c_str(), argv.data());
-            std::exit(1); // exec failed
+            std::exit(1);
         } else {
-            // Parent waits
             waitpid(pid, nullptr, 0);
         }
     }
