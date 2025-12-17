@@ -1,34 +1,124 @@
-[![progress-banner](https://backend.codecrafters.io/progress/shell/b88830cd-6257-40f9-82cf-2e4dbafe802b)](https://app.codecrafters.io/users/codecrafters-bot?r=2qF)
+# 🐚 Build Your Own Shell (C++)
 
-This is a starting point for C++ solutions to the
-["Build Your Own Shell" Challenge](https://app.codecrafters.io/courses/shell/overview).
+A minimal **POSIX-compliant Unix shell** implemented in **C++**, built as part of the **CodeCrafters – Build Your Own Shell** challenge.
 
-In this challenge, you'll build your own POSIX compliant shell that's capable of
-interpreting shell commands, running external programs and builtin commands like
-cd, pwd, echo and more. Along the way, you'll learn about shell command parsing,
-REPLs, builtin commands, and more.
+This project demonstrates low-level systems programming concepts such as process creation, command parsing, environment variable handling, and builtin command execution.
 
-**Note**: If you're viewing this repo on GitHub, head over to
-[codecrafters.io](https://codecrafters.io) to try the challenge.
+---
 
-# Passing the first stage
+## 🚀 Features
 
-The entry point for your `shell` implementation is in `src/main.cpp`. Study and
-uncomment the relevant code, and push your changes to pass the first stage:
+### Built-in Commands
 
-```sh
-git commit -am "pass 1st stage" # any msg
-git push origin master
+* `exit` — terminate the shell
+* `echo` — print arguments to standard output
+* `pwd` — print current working directory
+* `type` — identify builtins and executable files
+* `cd` — change directories (absolute paths implemented)
+
+### External Program Execution
+
+* Searches executables using the `PATH` environment variable
+* Executes programs using `fork()`, `execv()`, and `waitpid()`
+* Correct argument passing (`argv` handling)
+
+---
+
+## 🛠️ Technologies & Concepts
+
+* **C++**
+* **POSIX / Unix system calls**
+
+  * `fork`, `execv`, `waitpid`
+  * `getcwd`, `chdir`
+  * `stat`, `access`
+* **Process management**
+* **Environment variables (`PATH`)**
+* **REPL design**
+* **Command parsing**
+
+---
+
+## 📂 Project Structure
+
+```
+codecrafters-shell-cpp/
+├── src/
+│   └── main.cpp
+├── your_program.sh
+├── CMakeLists.txt
+└── README.md
 ```
 
-Time to move on to the next stage!
+---
 
-# Stage 2 & beyond
+## ▶️ Running the Shell
 
-Note: This section is for stages 2 and beyond.
+### Requirements
 
-1. Ensure you have `cmake` installed locally
-1. Run `./your_program.sh` to run your program, which is implemented in
-   `src/main.cpp`.
-1. Commit your changes and run `git push origin master` to submit your solution
-   to CodeCrafters. Test output will be streamed to your terminal.
+* Linux or macOS
+* C++ compiler (g++)
+* CMake
+
+### Run
+
+```bash
+./your_program.sh
+```
+
+---
+
+## 🧪 Example Usage
+
+```bash
+$ pwd
+/home/user/projects/codecrafters-shell-cpp
+
+$ echo hello world
+hello world
+
+$ type ls
+ls is /usr/bin/ls
+
+$ cd /usr/local/bin
+$ pwd
+/usr/local/bin
+
+$ exit
+```
+
+---
+
+## 📚 What I Learned
+
+* How Unix shells locate and execute programs
+* Difference between built-in commands and external executables
+* Process creation and lifecycle management
+* Proper argument passing to child processes
+* Error handling for filesystem and OS-level operations
+
+---
+
+## 🔮 Future Improvements
+
+* Relative path support for `cd`
+* Home directory expansion (`~`)
+* Quoting and escaping
+* Input/output redirection
+* Pipes (`|`)
+* Command history
+
+---
+
+## 🙌 Acknowledgements
+
+* [CodeCrafters](https://codecrafters.io) for the structured systems programming challenge
+* POSIX & Unix documentation
+
+---
+
+## 👤 Author
+
+**Vishal Mate**
+Computer Science Engineering Student
+GitHub: [https://github.com/vishalmate92](https://github.com/vishalmate92)
