@@ -1,14 +1,33 @@
 #include <iostream>
 #include <string>
+#include <sstream>
 
 int main() {
-  // Flush after every std::cout / std:cerr
-  std::cout << std::unitbuf;
-  std::cerr << std::unitbuf;
+    std::string input;
 
-  std::cout << "$ ";
-  
-  std::string input;
-  std::getline(std::cin, input);
-  std::cout << input << ": command not found" << std::endl;
+    while (true) {
+        // 1. Print prompt
+        std::cout << "$ ";
+        std::cout.flush(); // important for interactive programs
+
+        // 2. Read input
+        if (!std::getline(std::cin, input)) {
+            break; // safety: in case stdin closes
+        }
+
+        // Ignore empty input (optional but safe)
+        if (input.empty()) {
+            continue;
+        }
+
+        // 3. Extract command name (first word)
+        std::stringstream ss(input);
+        std::string command;
+        ss >> command;
+
+        // 4. Print error message
+        std::cout << command << ": command not found" << std::endl;
+    }
+
+    return 0;
 }
